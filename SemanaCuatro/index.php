@@ -3,7 +3,7 @@
 require_once __DIR__ . '/vendor/autoload.php';
 use MesaAyuda\Domain\Solicitud;
 use MesaAyuda\Infraestructure\NotificadorEmail;
-use MesaAyuda\Aplication\CerrarSolicitudService;
+use MesaAyuda\Application\CerrarSolicitudService;
 use MesaAyuda\Domain\ReglaNegocioException;
 
 echo "<h3>Ejercicio uno y dos </h3>";

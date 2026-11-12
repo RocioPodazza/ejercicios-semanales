@@ -1,6 +1,6 @@
 <?php
 
-namespace MesaAyuda\Aplication;
+namespace MesaAyuda\Application;
 
 use MesaAyuda\Domain\Solicitud;
 use MesaAyuda\Domain\Notificador;
