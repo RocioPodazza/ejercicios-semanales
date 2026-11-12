@@ -1,18 +1,23 @@
 <?php
+
 namespace MesaAyuda\Service;
+
 use MesaAyuda\Entity\Solicitud;
 use MesaAyuda\Entity\Notificador;
 use MesaAyuda\Exception\ReglaNegocioException;
 use Throwable;
 
-class CierreSolicitudService {
+class CierreSolicitudService
+{
     private Notificador $notificador;
 
-    public function __construct(Notificador $notificador) {
+    public function __construct(Notificador $notificador)
+    {
         $this->notificador = $notificador;
     }
 
-    public function ProcesarCierre(Solicitud $solicitud, string $resolucion) {
+    public function procesarCierre(Solicitud $solicitud, string $resolucion)
+    {
         echo "Cierre de la solicitud N°" . $solicitud->getId() . "...<br>";
         try {
             $solicitud->asignarResolucion($resolucion);
@@ -27,6 +32,4 @@ class CierreSolicitudService {
         }
         echo "<br>";
     }
-} 
-
-?>
+}
