@@ -1,6 +1,6 @@
 <?php
 
-namespace MesaAyuda\Entity;
+namespace MesaAyuda\Domain;
 
 interface Notificador
 {

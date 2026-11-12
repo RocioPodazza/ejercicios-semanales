@@ -1,8 +1,8 @@
 <?php
 
-namespace MesaAyuda\Entity;
+namespace MesaAyuda\Infraestructure;
 
-use MesaAyuda\Entity\Notificador;
+use MesaAyuda\Domain\Notificador;
 
 class NotificadorEmail implements Notificador
 {

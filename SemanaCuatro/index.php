@@ -1,10 +1,10 @@
 <?php
 
 require_once __DIR__ . '/vendor/autoload.php';
-use MesaAyuda\Entity\Solicitud;
-use MesaAyuda\Entity\NotificadorEmail;
-use MesaAyuda\Service\CierreSolicitudService;
-use MesaAyuda\Exception\ReglaNegocioException;
+use MesaAyuda\Domain\Solicitud;
+use MesaAyuda\Infraestructure\NotificadorEmail;
+use MesaAyuda\Aplication\CerrarSolicitudService;
+use MesaAyuda\Domain\ReglaNegocioException;
 
 echo "<h3>Ejercicio uno y dos </h3>";
 
@@ -12,10 +12,10 @@ try {
     $solicitudUno = new Solicitud(101, "Impresora rota");
     $solicitudDos = new Solicitud(105, "Servicio caido");
 
-    $serviceEmail = new CierreSolicitudService(new NotificadorEmail());
+    $serviceEmail = new CerrarSolicitudService(new NotificadorEmail());
     $serviceEmail->ProcesarCierre($solicitudUno, "Se cambio el rodillo de la impresora, ya se encuentra funcional.");
 
-    $serviceEmail = new CierreSolicitudService(new NotificadorEmail());
+    $serviceEmail = new CerrarSolicitudService(new NotificadorEmail());
     $serviceEmail->ProcesarCierre($solicitudDos, " ");
 } catch (ReglaNegocioException $e) {
     echo "Error de negocio: " . $e->getMessage() . "\n";
@@ -28,3 +28,6 @@ echo "b) SolicitudRepositoryMySQL pertenece a la capa de infraestructura, es el 
 echo "c) ReglaNegocioException pertenece a la capa de dominio ya que se encarga de establecer aquello que sobrepasa las reglas de negocio que se deben seguir. <br>";
 echo "d) Un controller que lee un post pertenece a la capa de presebtación debido a que es la capa que se encarga de traducir lo que el usuario hace (en este caso el post) al sistema para que lo realice. <br>";
 echo "e) Monolog, es una libreria de composer, pertenece a la capa de infraestructura ya que es quien se encarga de registrar los logs . <br>";
+
+echo "<br>";
+echo "<h3>Ejercicio cinco</h3>";

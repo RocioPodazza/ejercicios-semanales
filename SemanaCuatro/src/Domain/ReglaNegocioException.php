@@ -1,6 +1,6 @@
 <?php
 
-namespace MesaAyuda\Exception;
+namespace MesaAyuda\Domain;
 
 use RuntimeException;
 

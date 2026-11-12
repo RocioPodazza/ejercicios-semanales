@@ -1,13 +1,13 @@
 <?php
 
-namespace MesaAyuda\Service;
+namespace MesaAyuda\Aplication;
 
-use MesaAyuda\Entity\Solicitud;
-use MesaAyuda\Entity\Notificador;
-use MesaAyuda\Exception\ReglaNegocioException;
+use MesaAyuda\Domain\Solicitud;
+use MesaAyuda\Domain\Notificador;
+use MesaAyuda\Domain\ReglaNegocioException;
 use Throwable;
 
-class CierreSolicitudService
+class CerrarSolicitudService
 {
     private Notificador $notificador;
 

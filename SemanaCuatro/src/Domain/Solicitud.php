@@ -1,8 +1,8 @@
 <?php
 
-namespace MesaAyuda\Entity;
+namespace MesaAyuda\Domain;
 
-use MesaAyuda\Exception\ReglaNegocioException;
+use MesaAyuda\Domain\ReglaNegocioException;
 
 class Solicitud
 {
