@@ -14,3 +14,9 @@
 * Un template va a estar ubicado en: mesa-ayuda/src/templates/
 * El error de PHP no se busca en public debido a que esta carpeta se encuentra expuesta a internet, por lo que si se guardaran los errores en esta se revelaria información sensible, mostrando abiertamente posibles vulnerabilidades. 
 
+**Ejercicio 2.** Crear las tres rutas de la actividad: listar (GET /solicitudes), ver detalle (GET /solicitudes/{id}) y mostrar formulario (GET /solicitudes/nueva). Verificar con debug:router. Después probar cada una con el método cambiado y anotar qué código HTTP devuelve. ¿Qué pasa si visitan /solicitudes/abc? (pista: el type-hint int también valida).
+
+* GET /solicitudes - hecho con POST: No route found for "GET http://127.0.0.1:8000/solicitudes": Method Not Allowed (Allow: POST) - código de error: 405
+* POST /solicitudes/crear - hecho con GET: si uno entra directamente a la url crea una nueva solicitud vacia pero si va primero a /solicitudes/nueva para completar el form te tira nuevamente el error mencionado.
+
+* Si visitas /solicitudes/abc - te da el error: App\Controller\SolicitudController::detalle(): Argument #1 ($id) must be of type int, string given, called in C:\wamp64\www\mesa-ayuda\vendor\symfony\http-kernel\HttpKernel.php on line 195 - código: 500. Por lo que se ve que el sistema espera un int para poder realizar la busqueda de una solicitud especifica.
