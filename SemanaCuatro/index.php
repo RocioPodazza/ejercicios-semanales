@@ -2,9 +2,11 @@
 
 require_once __DIR__ . '/vendor/autoload.php';
 use MesaAyuda\Domain\Solicitud;
-use MesaAyuda\Infraestructure\NotificadorEmail;
+use MesaAyuda\Infrastructure\NotificadorEmail;
 use MesaAyuda\Application\CerrarSolicitudService;
 use MesaAyuda\Domain\ReglaNegocioException;
+use MesaAyuda\Infrastructure\SolicitudesRepository;
+use MesaAyuda\Presentation\SolicitudController;
 
 echo "<h3>Ejercicio uno y dos </h3>";
 
@@ -31,3 +33,18 @@ echo "e) Monolog, es una libreria de composer, pertenece a la capa de infraestru
 
 echo "<br>";
 echo "<h3>Ejercicio cinco</h3>";
+
+//GET /solicitudes
+$uri    = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
+$uri    = str_replace('/EjerciciosSemanales/SemanaCuatro/index.php', '', $uri);
+$metodo = $_SERVER["REQUEST_METHOD"];
+$c = new SolicitudController(new CerrarSolicitudService(new NotificadorEmail()), new SolicitudesRepository());
+
+if ($uri === "/solicitudes" && $metodo === "GET") {
+    $c->index();
+} elseif ($uri === "/solicitudes/cerrar" && $metodo === "POST") {
+    $c->cerrar($_POST);
+} else {
+    http_response_code(404);
+    echo "Pagina no encontrada";
+}

@@ -1,6 +1,6 @@
 <?php
 
-namespace MesaAyuda\Infraestructure;
+namespace MesaAyuda\Infrastructure;
 
 use MesaAyuda\Domain\Notificador;
 
