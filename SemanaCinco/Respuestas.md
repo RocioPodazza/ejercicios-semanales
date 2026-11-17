@@ -20,3 +20,18 @@
 * POST /solicitudes/crear - hecho con GET: si uno entra directamente a la url crea una nueva solicitud vacia pero si va primero a /solicitudes/nueva para completar el form te tira nuevamente el error mencionado.
 
 * Si visitas /solicitudes/abc - te da el error: App\Controller\SolicitudController::detalle(): Argument #1 ($id) must be of type int, string given, called in C:\wamp64\www\mesa-ayuda\vendor\symfony\http-kernel\HttpKernel.php on line 195 - código: 500. Por lo que se ve que el sistema espera un int para poder realizar la busqueda de una solicitud especifica.
+
+**Ejercicio 3.**
+* a. Listar solicitudes - GET, se busca consultar sobre los datos registrados.
+* b. Crear solicitud - POST, se busca agregar nuevos datos.
+* c. Cambiar el estado - PUT, se busca modificar un dato ya existente.
+* d. Borrar - DELETE, se busca eliminar un dato.
+* e. Ver el detalle - GET, se busca consultar sobre datos especificos.
+
+* ¿Por qué un link <a href> siempre dispara GET?
+    Un link <a href> dispara GET debido que al seleccionarlo uno busca traer información del sistema; ya sea un formulario, especificación, u otro.
+
+* ¿Y qué verbo debería usar el form de la Semana 1 (crear.php)?
+    crear.php debería usar el verbo POST debido que busca agregar una nueva solicitud.
+
+ 
